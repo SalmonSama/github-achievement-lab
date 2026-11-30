@@ -115,6 +115,10 @@ Integer inputs must be base-10 integer strings. Boolean inputs accept only `true
 
 After the build, run `node examples/load-repo-docs.mjs`. The example queues file reads, retries transient `EAGAIN` errors, puts a deadline on each read, and reports where each result came from. The second read of the README comes from the cache.
 
+## Measure throughput
+
+Run `npm run build` and then `node bench/throughput.mjs`. The benchmark warms up each scenario and reports median throughput for 20,000 operations on the current Node.js version. The scheduling cases use the same workload and concurrency cap. The cache cases measure hits and insertion at capacity separately. Compare runs on the same machine and Node.js version.
+
 ## Contributing
 
 See the [contribution guide](CONTRIBUTING.md). The project is available under the [MIT License](LICENSE).
