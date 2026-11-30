@@ -32,3 +32,5 @@ export async function mapLimit<Input, Output>(
   if (failure) throw failure.reason;
   return results;
 }
+
+export { sleep } from "./sleep.js";
