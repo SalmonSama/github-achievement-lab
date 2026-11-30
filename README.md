@@ -111,6 +111,10 @@ const settings = readConfig(process.env, {
 
 Integer inputs must be base-10 integer strings. Boolean inputs accept only `true` and `false`. Defaults apply to missing inputs. A `ConfigError` reports all invalid or missing keys without copying raw values into its diagnostics.
 
+## Load and cache local documents
+
+After the build, run `node examples/load-repo-docs.mjs`. The example queues file reads, retries transient `EAGAIN` errors, puts a deadline on each read, and reports where each result came from. The second read of the README comes from the cache.
+
 ## Contributing
 
 See the [contribution guide](CONTRIBUTING.md). The project is available under the [MIT License](LICENSE).
