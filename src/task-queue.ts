@@ -15,6 +15,7 @@ export class TaskQueue {
   readonly #concurrency: number;
   readonly #maxPending: number;
   readonly #pending = new Set<() => Promise<void>>();
+  #pendingOrder = this.#pending.values();
   readonly #idle = new Set<() => void>();
   #active = 0;
 
@@ -61,8 +62,10 @@ export class TaskQueue {
 
   #startNext(): void {
     if (this.#active >= this.#concurrency) return;
-    const task = this.#pending.values().next().value;
+    const task = this.#pendingOrder.next().value;
     if (!task) {
+      // A completed iterator stays done after new entries are added.
+      this.#pendingOrder = this.#pending.values();
       if (this.#active === 0) {
         for (const resolve of this.#idle) resolve();
         this.#idle.clear();
