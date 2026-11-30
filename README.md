@@ -33,6 +33,16 @@ console.log(sizes);
 
 If a mapper fails, the toolkit stops starting new work once it observes the failure. It waits for running calls to settle, then rejects with the first observed failure.
 
+## Wait with cancellation
+
+Use `sleep(milliseconds, signal?)` to wait between polling attempts or to pause before retrying. Pass an `AbortSignal` to stop the wait early. The promise rejects with the signal's abort reason.
+
+```js
+import { sleep } from "./dist/index.js";
+
+await sleep(250, AbortSignal.timeout(1_000));
+```
+
 ## Contributing
 
 See the [contribution guide](CONTRIBUTING.md). The project is available under the [MIT License](LICENSE).
