@@ -138,6 +138,10 @@ const settings = readConfig(process.env, {
 
 Integer inputs must be base-10 integer strings. Boolean inputs accept only `true` and `false`. Defaults apply to missing inputs. A `ConfigError` reports all invalid or missing keys without copying raw values into its diagnostics.
 
+## Coalesce duplicate requests
+
+Use `new SingleFlight<Key, Value>()` and call `flights.run(key, () => read(key))`. Concurrent callers for the same key receive the first caller's promise. After either success or failure, the next call can start fresh. Combine it with a cache to reuse completed results.
+
 ## Load and cache local documents
 
 After the build, run `node examples/load-repo-docs.mjs`. The example queues file reads, retries transient `EAGAIN` errors, puts a deadline on each read, and reports where each result came from. The second read of the README comes from the cache.
