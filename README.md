@@ -38,6 +38,25 @@ console.log(sizes);
 
 If a mapper fails, the toolkit stops starting new work once it observes the failure. It waits for running calls to settle, then rejects with the first observed failure.
 
+## Map a stream of inputs
+
+Use `mapAsyncIterable(source, concurrency, mapper)` with an async iterable, such as a paginated feed or a stream of lines.
+
+```js
+import { mapAsyncIterable } from "./dist/index.js";
+
+async function* lines() {
+  yield " queued ";
+  yield " done ";
+}
+
+for await (const status of mapAsyncIterable(lines(), 2, (line) => line.trim())) {
+  console.log(status);
+}
+```
+
+Results keep source order. Work and buffering are bounded by the concurrency limit. An early exit or failure closes the source and drains work already started. Source reads and active mappers must settle for cleanup to finish.
+
 ## Wait with cancellation
 
 Use `sleep(milliseconds, signal?)` to wait between polling attempts or to pause before retrying. Pass an `AbortSignal` to stop the wait early. The promise rejects with the signal's abort reason.
