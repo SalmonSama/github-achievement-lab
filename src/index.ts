@@ -41,3 +41,4 @@ export { QueueFullError, TaskQueue, type TaskQueueOptions } from "./task-queue.j
 export { TypedEmitter } from "./event-emitter.js";
 export { TtlCache, type TtlCacheOptions } from "./ttl-cache.js";
 export { ConfigError, readConfig, type ConfigIssue } from "./config.js";
+export { mapAsyncIterable } from "./map-async-iterable.js";
