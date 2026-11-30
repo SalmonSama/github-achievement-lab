@@ -98,6 +98,19 @@ Listeners run synchronously in registration order. A listener that throws stops 
 
 Create `new TtlCache({ capacity: 256, ttlMs: 30_000 })` for a bounded in-memory cache. Use `cache.set(key, value)` and `cache.get(key)`. The optional third argument to `set` overrides the TTL. A hit updates recency without extending its deadline. Use `has` to distinguish a stored `undefined` from a miss, and `pruneExpired()` to clear expired entries on demand.
 
+## Validate runtime settings
+
+```js
+import { readConfig } from "./dist/index.js";
+
+const settings = readConfig(process.env, {
+  WORKERS: { type: "integer", min: 1, max: 32, default: 4 },
+  TRACE: { type: "boolean", default: false },
+});
+```
+
+Integer inputs must be base-10 integer strings. Boolean inputs accept only `true` and `false`. Defaults apply to missing inputs. A `ConfigError` reports all invalid or missing keys without copying raw values into its diagnostics.
+
 ## Contributing
 
 See the [contribution guide](CONTRIBUTING.md). The project is available under the [MIT License](LICENSE).
