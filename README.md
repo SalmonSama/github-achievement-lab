@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/SalmonSama/github-achievement-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/SalmonSama/github-achievement-lab/actions/workflows/ci.yml)
 
-TypeScript utilities for concurrency, cancellation, and retries in Node.js scripts and tools. The compiled ESM modules have no runtime dependencies.
+TypeScript utilities for Node.js scripts and services, with task queues, rate limiting, retries, deadlines, typed events, TTL caching, and environment validation. The compiled ESM modules have no runtime dependencies.
 
 ## Quick start
 
