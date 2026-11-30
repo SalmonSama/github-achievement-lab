@@ -71,6 +71,10 @@ Prefer retrying idempotent operations. The signal cancels backoff and is passed 
 
 Use `withTimeout((signal) => fetch(url, { signal }), 1_000)` to bound how long the caller waits. The deadline rejects with `TimeoutError` and aborts the supplied signal. The operation must honor that signal to stop its work. An optional third argument propagates cancellation from a parent signal.
 
+## Limit request rates
+
+`new TokenBucket(10, 5)` starts with room for a burst of ten requests and replenishes five tokens per second. Call `bucket.tryTake()` before starting an operation. When it returns false, the caller decides whether to defer or reject the request. Each bucket is local to one process.
+
 ## Contributing
 
 See the [contribution guide](CONTRIBUTING.md). The project is available under the [MIT License](LICENSE).
