@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/SalmonSama/github-achievement-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/SalmonSama/github-achievement-lab/actions/workflows/ci.yml)
 
-TypeScript utilities for controlling concurrency in Node.js scripts and tools. The compiled ESM modules have no runtime dependencies.
+TypeScript utilities for concurrency, cancellation, and retries in Node.js scripts and tools. The compiled ESM modules have no runtime dependencies.
 
 ## Build and test
 
@@ -42,6 +42,25 @@ import { sleep } from "./dist/index.js";
 
 await sleep(250, AbortSignal.timeout(1_000));
 ```
+
+## Retry transient failures
+
+Use `retry(operation, options?)` to run an operation again after a failure. The defaults are three total attempts, a 100 ms starting delay, and a 2,000 ms delay cap. Set `shouldRetry(error, attempt)` to restrict retries to errors your application treats as transient.
+
+```js
+import { retry } from "./dist/index.js";
+
+const response = await retry(async (_attempt, signal) => {
+  const response = await fetch("https://example.com/", { signal });
+  if (response.status === 503) throw new Error("temporarily unavailable");
+  return response;
+}, {
+  shouldRetry: (error) => error.message === "temporarily unavailable",
+  signal: AbortSignal.timeout(5_000),
+});
+```
+
+Prefer retrying idempotent operations. The signal cancels backoff and is passed to the operation so it can stop in-flight work.
 
 ## Contributing
 

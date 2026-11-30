@@ -1,4 +1,4 @@
-const MAX_TIMER_MS = 2_147_483_647;
+export const MAX_TIMER_MS = 2_147_483_647;
 
 /** Wait for a timer, or reject with the signal's abort reason. */
 export async function sleep(milliseconds: number, signal?: AbortSignal): Promise<void> {
