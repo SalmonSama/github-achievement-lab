@@ -39,3 +39,4 @@ export { TimeoutError, withTimeout } from "./timeout.js";
 export { TokenBucket } from "./token-bucket.js";
 export { QueueFullError, TaskQueue, type TaskQueueOptions } from "./task-queue.js";
 export { TypedEmitter } from "./event-emitter.js";
+export { TtlCache, type TtlCacheOptions } from "./ttl-cache.js";
