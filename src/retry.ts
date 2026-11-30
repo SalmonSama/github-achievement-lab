@@ -4,6 +4,7 @@ export interface RetryOptions {
   attempts?: number;
   initialDelayMs?: number;
   maxDelayMs?: number;
+  jitter?: "none" | "full";
   signal?: AbortSignal;
   shouldRetry?: (error: unknown, attempt: number) => boolean;
 }
@@ -15,6 +16,7 @@ export async function retry<Result>(
     attempts = 3,
     initialDelayMs = 100,
     maxDelayMs = 2_000,
+    jitter = "none",
     signal,
     shouldRetry = () => true,
   }: RetryOptions = {},
@@ -29,6 +31,10 @@ export async function retry<Result>(
     throw new RangeError("delays must satisfy 0 <= initialDelayMs <= maxDelayMs <= 2147483647");
   }
 
+  if (jitter !== "none" && jitter !== "full") {
+    throw new RangeError("jitter must be none or full");
+  }
+
   let delayMs = initialDelayMs;
   for (let attempt = 1; ; attempt++) {
     signal?.throwIfAborted();
@@ -38,7 +44,8 @@ export async function retry<Result>(
       signal?.throwIfAborted();
       if (attempt >= attempts || !shouldRetry(error, attempt)) throw error;
     }
-    await sleep(delayMs, signal);
+    const waitMs = jitter === "full" ? Math.floor(Math.random() * (delayMs + 1)) : delayMs;
+    await sleep(waitMs, signal);
     delayMs = Math.min(delayMs * 2, maxDelayMs);
   }
 }
