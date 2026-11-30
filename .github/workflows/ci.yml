@@ -10,11 +10,22 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 5
     strategy:
+      fail-fast: false
       matrix:
-        node: [22, 24]
+        include:
+          - name: test (22)
+            runner: ubuntu-latest
+            node: 22
+          - name: test (24)
+            runner: ubuntu-latest
+            node: 24
+          - name: test (24, Windows)
+            runner: windows-latest
+            node: 24
     steps:
       - uses: actions/checkout@v7
         with:
@@ -26,4 +37,5 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: node examples/quickstart.mjs
+      - run: node examples/load-repo-docs.mjs
       - run: npm run check:package

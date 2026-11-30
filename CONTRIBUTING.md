@@ -7,6 +7,8 @@ See [open issues](https://github.com/SalmonSama/github-achievement-lab/issues) f
 3. Add tests for changed behavior and update the README when the public API changes.
 4. Run `npm test` and describe the change and verification in your pull request.
 
+Run `npm run check:package` when changing exports, build output, or package metadata. CI checks the packed library on Linux and Windows.
+
 ## Pair programming
 
 Two contributors can pair on an implementation, a regression test, or a benchmark and submit it as a shared change. Agree on attribution with everyone who contributed. Use each real contributor's GitHub-linked email or GitHub-provided noreply address. With consent, leave a blank line after the commit message and add one trailer per additional author.
