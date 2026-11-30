@@ -79,6 +79,21 @@ Use `withTimeout((signal) => fetch(url, { signal }), 1_000)` to bound how long t
 
 Create `new TaskQueue({ concurrency: 4, maxPending: 100 })` and call `queue.enqueue(() => runJob())` for each incoming job. Waiting tasks start in arrival order. The returned promise carries that task's own result or failure. An enqueue beyond capacity rejects with `QueueFullError`. Use `await queue.onIdle()` to wait for active and queued tasks to finish.
 
+## Emit typed events
+
+```ts
+import { TypedEmitter } from "./dist/index.js";
+
+const events = new TypedEmitter<{ progress: [completed: number, total: number] }>();
+const unsubscribe = events.on("progress", (completed, total) => {
+  console.log(`${completed}/${total}`);
+});
+events.emit("progress", 3, 5);
+unsubscribe();
+```
+
+Listeners run synchronously in registration order. A listener that throws stops the current dispatch. Use `once` for one-shot subscriptions. Changes to subscriptions take effect on the next dispatch.
+
 ## Contributing
 
 See the [contribution guide](CONTRIBUTING.md). The project is available under the [MIT License](LICENSE).
