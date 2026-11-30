@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "description": "Dependency-free async workflow utilities for Node.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SalmonSama/github-achievement-lab.git"
+  },
   "license": "MIT",
   "engines": { "node": ">=22" },
   "exports": "./dist/index.js",
@@ -10,6 +15,7 @@
   "files": ["dist"],
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "check:package": "npm run build && node scripts/check-package.mjs",
     "test": "npm run build && node --test && tsc -p tsconfig.types.json"
   },
   "devDependencies": {
