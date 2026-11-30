@@ -67,6 +67,10 @@ const response = await retry(async (_attempt, signal) => {
 
 Prefer retrying idempotent operations. The signal cancels backoff and is passed to the operation so it can stop in-flight work.
 
+## Set a deadline
+
+Use `withTimeout((signal) => fetch(url, { signal }), 1_000)` to bound how long the caller waits. The deadline rejects with `TimeoutError` and aborts the supplied signal. The operation must honor that signal to stop its work. An optional third argument propagates cancellation from a parent signal.
+
 ## Contributing
 
 See the [contribution guide](CONTRIBUTING.md). The project is available under the [MIT License](LICENSE).

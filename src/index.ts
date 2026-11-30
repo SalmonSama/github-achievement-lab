@@ -35,3 +35,4 @@ export async function mapLimit<Input, Output>(
 
 export { sleep } from "./sleep.js";
 export { retry, type RetryOptions } from "./retry.js";
+export { TimeoutError, withTimeout } from "./timeout.js";
