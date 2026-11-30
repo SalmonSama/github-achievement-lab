@@ -75,6 +75,10 @@ Use `withTimeout((signal) => fetch(url, { signal }), 1_000)` to bound how long t
 
 `new TokenBucket(10, 5)` starts with room for a burst of ten requests and replenishes five tokens per second. Call `bucket.tryTake()` before starting an operation. When it returns false, the caller decides whether to defer or reject the request. Each bucket is local to one process.
 
+## Queue tasks as they arrive
+
+Create `new TaskQueue({ concurrency: 4, maxPending: 100 })` and call `queue.enqueue(() => runJob())` for each incoming job. Waiting tasks start in arrival order. The returned promise carries that task's own result or failure. An enqueue beyond capacity rejects with `QueueFullError`. Use `await queue.onIdle()` to wait for active and queued tasks to finish.
+
 ## Contributing
 
 See the [contribution guide](CONTRIBUTING.md). The project is available under the [MIT License](LICENSE).
