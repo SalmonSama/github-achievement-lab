@@ -20,6 +20,19 @@ The example runs at most two jobs at once and simulates a transient failure. It 
 
 Run `npm test` to build and run the unit tests. The build produces ESM JavaScript and TypeScript declarations in `dist/`.
 
+## Choose an async utility
+
+| Workload | Utility |
+| --- | --- |
+| Transform a finite array and collect an ordered result | [`mapLimit`](#limit-concurrent-work) |
+| Process a large or ongoing async source with bounded buffering | [`mapAsyncIterable`](#map-a-stream-of-inputs) |
+| Schedule independent jobs as they arrive | [`TaskQueue`](#queue-tasks-as-they-arrive) |
+| Cap how often operations start and allow small bursts | [`TokenBucket`](#limit-request-rates) |
+| Share in-flight work for the same key | [`SingleFlight`](#coalesce-duplicate-requests) |
+| Reuse completed results for a bounded period | [`TtlCache`](#cache-recent-results) |
+
+A queue limits concurrent work. A token bucket limits admissions over time. Combine them when an upstream service enforces both limits. Give each operation a deadline if it can otherwise occupy a slot indefinitely.
+
 ## Install from a local tarball
 
 Build and pack the checkout with `npm run build` and `npm pack`. From a Node.js project that uses ESM, install the resulting `async-toolkit-0.1.0.tgz` by its local path. Import the utilities from `"async-toolkit"`. The tarball includes TypeScript declarations.
