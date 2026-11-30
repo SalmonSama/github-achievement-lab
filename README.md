@@ -4,16 +4,21 @@
 
 TypeScript utilities for concurrency, cancellation, and retries in Node.js scripts and tools. The compiled ESM modules have no runtime dependencies.
 
-## Build and test
+## Quick start
 
-Requires Node.js 22 or later.
+Requires Node.js 22 or later. Clone the repository, install the TypeScript compiler, and run the example.
 
 ```sh
+git clone https://github.com/SalmonSama/github-achievement-lab.git
+cd github-achievement-lab
 npm ci
-npm test
+npm run build
+node examples/quickstart.mjs
 ```
 
-Run `npm run build` to produce JavaScript and TypeScript declarations in `dist/`.
+The example runs at most two jobs at once and simulates a transient failure. It prints the jobs in input order with attempt counts of `1`, `2`, and `1`.
+
+Run `npm test` to build and run the unit tests. The build produces ESM JavaScript and TypeScript declarations in `dist/`.
 
 ## Limit concurrent work
 
