@@ -94,6 +94,10 @@ unsubscribe();
 
 Listeners run synchronously in registration order. A listener that throws stops the current dispatch. Use `once` for one-shot subscriptions. Changes to subscriptions take effect on the next dispatch.
 
+## Cache recent results
+
+Create `new TtlCache({ capacity: 256, ttlMs: 30_000 })` for a bounded in-memory cache. Use `cache.set(key, value)` and `cache.get(key)`. The optional third argument to `set` overrides the TTL. A hit updates recency without extending its deadline. Use `has` to distinguish a stored `undefined` from a miss, and `pruneExpired()` to clear expired entries on demand.
+
 ## Contributing
 
 See the [contribution guide](CONTRIBUTING.md). The project is available under the [MIT License](LICENSE).
