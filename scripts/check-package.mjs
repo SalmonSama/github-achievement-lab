@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdtempSync, readdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
@@ -38,10 +38,13 @@ try {
     'import assert from "node:assert/strict"; import { mapLimit } from "async-toolkit"; assert.deepEqual(await mapLimit([1, 2], 2, value => value * 2), [2, 4]);',
   ], { cwd: consumer, stdio: "inherit" });
 
-  copyFileSync(join(root, "type-tests", "public-api.ts"), join(consumer, "public-api.ts"));
+  const typeTests = join(root, "type-tests");
+  const fixtures = readdirSync(typeTests).filter((name) => name.endsWith(".ts")).sort();
+  assert.ok(fixtures.length > 0, "Expected TypeScript consumer fixtures");
+  for (const name of fixtures) copyFileSync(join(typeTests, name), join(consumer, name));
   execFileSync(process.execPath, [
     tsc, "--target", "ES2022", "--module", "NodeNext", "--strict",
-    "--noUncheckedIndexedAccess", "--noEmit", "public-api.ts",
+    "--noUncheckedIndexedAccess", "--noEmit", ...fixtures,
   ], { cwd: consumer, stdio: "inherit" });
   console.log("Packed library passed runtime and TypeScript consumer checks.");
 } finally {
