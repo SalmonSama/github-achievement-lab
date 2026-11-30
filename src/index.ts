@@ -40,3 +40,4 @@ export { TokenBucket } from "./token-bucket.js";
 export { QueueFullError, TaskQueue, type TaskQueueOptions } from "./task-queue.js";
 export { TypedEmitter } from "./event-emitter.js";
 export { TtlCache, type TtlCacheOptions } from "./ttl-cache.js";
+export { ConfigError, readConfig, type ConfigIssue } from "./config.js";
