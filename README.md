@@ -20,6 +20,12 @@ The example runs at most two jobs at once and simulates a transient failure. It 
 
 Run `npm test` to build and run the unit tests. The build produces ESM JavaScript and TypeScript declarations in `dist/`.
 
+## Install from a local tarball
+
+Build and pack the checkout with `npm run build` and `npm pack`. From a Node.js project that uses ESM, install the resulting `async-toolkit-0.1.0.tgz` by its local path. Import the utilities from `"async-toolkit"`. The tarball includes TypeScript declarations.
+
+Run `npm run check:package` to pack a temporary tarball, install it into an isolated consumer, and check runtime and TypeScript imports.
+
 ## Limit concurrent work
 
 Use `mapLimit(items, limit, mapper)` to process an array without starting every operation at once. The result array keeps the input order.
